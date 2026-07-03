@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch: tutorial-microservico-kafka",
+            "request": "launch",
+            "mainClass": "dio.expertostech.tutorial.microservico.kafka.TutorialMicroservicoKafkaApplication",
+            "projectName": "tutorial-microservico-kafka",
+            "vmArgs": "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+        },
+        {
+            "type": "java",
+            "name": "Launch: tutorial-rest-kafka",
+            "request": "launch",
+            "mainClass": "dio.expertostech.tutorial_rest_kafka.TutorialRestKafkaApplication",
+            "projectName": "tutorial-rest-kafka",
+            "vmArgs": "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5006"
+        },
+        {
+            "type": "java",
+            "name": "Attach: tutorial-microservico-kafka (5005)",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5005
+        },
+        {
+            "type": "java",
+            "name": "Attach: tutorial-rest-kafka (5006)",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5006
+        }
+    ]
+}
