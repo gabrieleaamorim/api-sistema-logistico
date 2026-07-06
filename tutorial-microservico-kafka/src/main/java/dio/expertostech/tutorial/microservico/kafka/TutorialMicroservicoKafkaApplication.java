@@ -7,8 +7,7 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 import org.springframework.kafka.annotation.EnableKafka;
 
 @EnableKafka
-@EnableMongoRepositories(basePackages = "dio.expertostech.tutorial.microservico.kafka.repository")
-@SpringBootApplication
+@EnableMongoRepositories(basePackages = "dio.expertostech.tutorial.microservico.kafka.adapter.out.persistence")@SpringBootApplication
 public class TutorialMicroservicoKafkaApplication {
 
 	public static void main(String[] args) {
