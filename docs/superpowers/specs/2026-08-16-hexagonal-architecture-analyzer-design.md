@@ -18,17 +18,22 @@ repositório).
 
 ## Formato e distribuição
 
-- **Tipo**: Custom Chat Mode do VS Code (`*.chatmode.md`), com front-matter YAML
-  (`description`, `tools`, opcionalmente `model`) seguido do corpo de instruções em markdown.
-- **Nome do arquivo**: `hexagonal-architecture-analyzer.chatmode.md`
-- **Local de instalação**: pasta global de prompts do usuário
-  (`%APPDATA%\Code\User\prompts\`), para que o modo fique disponível em qualquer workspace
-  aberto no VS Code, não só neste repositório.
-- **Ativação**: usuário seleciona "Hexagonal Architecture Analyzer" no dropdown de chat
-  modes do Copilot Chat e pede a análise do projeto/pasta atualmente aberto.
-- **Ferramentas permitidas**: apenas leitura/exploração (busca em código, leitura de
-  arquivos, listagem de símbolos e problemas do editor). O agente **não edita arquivos**
-  nem executa comandos de build/refatoração — ele só analisa e relata.
+- **Tipo**: Custom Agent do VS Code (`*.agent.md`), com front-matter YAML
+  (`name`, `description`, `tools`, opcionalmente `model`) seguido do corpo de instruções em
+  markdown. (Nota: este é o sucessor do antigo "Custom Chat Mode"/`.chatmode.md`, que foi
+  renomeado pela documentação do VS Code.)
+- **Nome do arquivo**: `hexagonal-architecture-analyzer.agent.md`
+- **Local de instalação**: `~/.copilot/agents/` (no Windows,
+  `%USERPROFILE%\.copilot\agents\`). Este ambiente roda o Copilot Agent Host, que lê
+  agentes de usuário exclusivamente dessa pasta (não da pasta de perfil do VS Code) — por
+  isso é o local correto para o agente ficar disponível em qualquer workspace.
+- **Ativação**: usuário seleciona "Hexagonal Architecture Analyzer" no seletor de agentes
+  do Copilot Chat e pede a análise do projeto/pasta atualmente aberto.
+- **Ferramentas permitidas**: `tools: ['search/codebase', 'search/usages']` — apenas
+  leitura/exploração (busca semântica no código, localização de referências). O agente
+  **não edita arquivos** nem executa comandos de build/refatoração — isso é reforçado tanto
+  pela lista de ferramentas quanto por instruções explícitas no corpo do arquivo, já que
+  ferramentas não disponíveis num host são simplesmente ignoradas.
 
 ## Metodologia de análise
 
@@ -116,9 +121,8 @@ análise e score).
 
 ## Critério de aceite
 
-- Arquivo `hexagonal-architecture-analyzer.chatmode.md` criado na pasta global de prompts
-  do VS Code do usuário.
-- Ao selecionar o modo no Copilot Chat e pedir a análise dos microserviços deste
+- Arquivo `hexagonal-architecture-analyzer.agent.md` criado em `~/.copilot/agents/`.
+- Ao selecionar o agente no Copilot Chat e pedir a análise dos microserviços deste
   repositório, o agente produz um relatório seguindo exatamente a estrutura acima, com
   score, violações concretas (referenciando os arquivos reais como `OrderController.java`,
   `SaveOrderRepository.java`, etc.) e sugestão de estrutura de pastas.
